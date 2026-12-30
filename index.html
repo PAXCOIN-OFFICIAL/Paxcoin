@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAXCOIN - Play • Mine • Earn</title>
 <style>
-:root{--bg:#10152d;--panel:#1b2344;--panel2:#242e58;--gold:#ffd36a;--text:#f7f8ff;--muted:#b9c2e8;--blue:#6c8cff}
+:root{--bg:#10152d;--panel:#1b2344;--panel2:#242e58;--gold:#ffd36a;--text:#f7f8ff;--muted:#b9c2e8}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#111832,#252052);color:var(--text);font-family:Arial,sans-serif}
 header{padding:24px 16px;text-align:center;background:linear-gradient(110deg,#273b83,#593d91)}
-header .panda{font-size:48px}h1{margin:4px 0;color:#fff;font-size:30px;letter-spacing:2px}header p{margin:6px;color:#e3e7ff}
+.panda{font-size:48px}h1{margin:4px 0;font-size:30px;letter-spacing:2px}header p{margin:6px;color:#e3e7ff}
 main{max-width:900px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid #394574;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 8px 25px #070b1c66}
 h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.stats,.games,.wallet,.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
 .stat,.game,.coin,.miner{background:var(--panel2);border-radius:13px;padding:13px}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
@@ -26,61 +26,67 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <section class="panel">
 <h2>👋 La tua dashboard</h2>
 <div class="stats">
-<div class="stat">Saldo PAX<strong id="balance">0</strong></div>
-<div class="stat">Potenza miner<strong id="power">0 TH/s</strong></div>
+<div class="stat">Saldo PAX<strong id="balance">0 PAX</strong></div>
+<div class="stat">Potenza totale<strong id="power">0 GH/s</strong></div>
 <div class="stat">Livello miner<strong id="level">1</strong></div>
 </div>
-<p class="muted">PAX è una moneta interna alla piattaforma. Per il momento non è minabile e non è prelevabile.</p>
+<p class="muted">PAX è una valuta interna: per ora non è minabile e non è prelevabile. La potenza si guadagna giocando.</p>
 </section>
 <section class="panel">
-<h2>⛏️ Il tuo mining</h2>
-<p>La potenza si accumula giocando. Il mining reale di criptovalute non è ancora attivo.</p>
-<p class="muted" id="minerMsg">Gioca ai mini-giochi per aumentare la tua potenza.</p>
-<div class="notice">La potenza mostrata è dimostrativa: non genera ancora BTC, ETH o altre criptovalute.</div>
+<h2>⛏️ Potenza di mining</h2>
+<p>La potenza viene mostrata in GH/s e passa automaticamente a TH/s quando raggiunge 1.000 GH/s.</p>
+<div class="notice">La potenza ottenuta nei giochi è dimostrativa e non genera ancora criptovalute reali. Il mining reale non è attivo.</div>
 </section>
 <section class="panel">
 <h2>🎮 Mini-giochi</h2>
 <div class="games">
-<div class="game"><h3>🪙 Coin Tap</h3><p class="muted">Tocca per guadagnare +1 Power.</p><button onclick="earn(1)">Gioca</button></div>
-<div class="game"><h3>⚡ Power Rush</h3><p class="muted">Prova a vincere da 3 a 7 Power.</p><button onclick="rush()">Gioca</button></div>
-<div class="game"><h3>🎁 Panda Gift</h3><p class="muted">Un regalo da +5 Power ogni giorno.</p><button id="giftBtn" onclick="gift()">Ritira regalo</button></div>
+<div class="game"><h3>🪙 Coin Tap</h3><p class="muted">Ogni partita: +100 GH/s.</p><button onclick="earn(100)">Gioca · +100 GH/s</button></div>
+<div class="game"><h3>⚡ Power Rush</h3><p class="muted">Vinci da +300 a +700 GH/s.</p><button onclick="rush()">Gioca</button></div>
+<div class="game"><h3>🎁 Panda Gift</h3><p class="muted">Un regalo giornaliero: +1.000 GH/s.</p><button id="giftBtn" onclick="gift()">Ritira regalo</button></div>
 </div>
+<p class="muted" id="gameMsg">Gioca per aumentare la tua potenza.</p>
 </section>
 <section class="panel">
 <h2>🛒 PAXCOIN Shop</h2>
-<p class="muted">I miner potranno essere acquistati scegliendo una delle criptovalute supportate. Prezzi e acquisti reali non sono ancora attivi.</p>
+<p class="muted">I miner potranno essere acquistati con BTC, ETH, DOGE, TRX, USDT e LTC. Prezzi e acquisti reali non sono ancora attivi.</p>
 <div class="shop">
 <div class="miner"><h3>🐼 Miner Base</h3><p class="muted">Per iniziare la tua avventura.</p><div class="price">Prezzo da definire</div><button onclick="shopInfo()">Acquista</button></div>
 <div class="miner"><h3>⚡ Miner Avanzato</h3><p class="muted">Più potenza per il tuo account.</p><div class="price">Prezzo da definire</div><button onclick="shopInfo()">Acquista</button></div>
 <div class="miner"><h3>🚀 Miner Premium</h3><p class="muted">Il miner di livello superiore.</p><div class="price">Prezzo da definire</div><button onclick="shopInfo()">Acquista</button></div>
 </div>
-<p class="muted">Pagamenti previsti per i miner: BTC · ETH · DOGE · TRX · USDT · LTC.</p>
+<p class="muted">Pagamenti previsti: BTC · ETH · DOGE · TRX · USDT · LTC.</p>
 <p class="notice">Vetrina dimostrativa: i pulsanti non inviano pagamenti e non attivano miner reali. Non inviare criptovalute.</p>
 </section>
 <section class="panel">
 <h2>👛 Wallet — monete supportate</h2>
-<p class="muted">Le seguenti criptovalute sono previste per gli acquisti dei miner.</p>
 <div class="wallet">
-<div class="coin"><span class="symbol">₿</span><div><strong>BTC</strong><small>Bitcoin · acquisto e prelievo previsto</small></div></div>
-<div class="coin"><span class="symbol">Ξ</span><div><strong>ETH</strong><small>Ethereum · acquisto e prelievo previsto</small></div></div>
-<div class="coin"><span class="symbol">Ð</span><div><strong>DOGE</strong><small>Dogecoin · solo acquisto miner</small></div></div>
-<div class="coin"><span class="symbol">🔺</span><div><strong>TRX</strong><small>TRON · solo acquisto miner</small></div></div>
-<div class="coin"><span class="symbol">₮</span><div><strong>USDT</strong><small>Tether · solo acquisto miner</small></div></div>
-<div class="coin"><span class="symbol">Ł</span><div><strong>LTC</strong><small>Litecoin · solo acquisto miner</small></div></div>
+<div class="coin"><span class="symbol">₿</span><div><strong>BTC</strong><small>Acquisto miner e prelievo previsto</small></div></div>
+<div class="coin"><span class="symbol">Ξ</span><div><strong>ETH</strong><small>Acquisto miner e prelievo previsto</small></div></div>
+<div class="coin"><span class="symbol">Ð</span><div><strong>DOGE</strong><small>Solo acquisto miner</small></div></div>
+<div class="coin"><span class="symbol">🔺</span><div><strong>TRX</strong><small>Solo acquisto miner</small></div></div>
+<div class="coin"><span class="symbol">₮</span><div><strong>USDT</strong><small>Solo acquisto miner</small></div></div>
+<div class="coin"><span class="symbol">Ł</span><div><strong>LTC</strong><small>Solo acquisto miner</small></div></div>
 </div>
 <p class="notice">Prelievi previsti inizialmente solo in BTC ed ETH. I prelievi non sono ancora attivi: serviranno un backend sicuro, fondi reali disponibili e verifiche tecniche e legali.</p>
 </section>
 </main>
 <footer>© PAXCOIN · Demo in sviluppo · Play • Mine • Earn</footer>
 <script>
-const get=(k,d)=>localStorage.getItem('pax3_'+k)===null?d:Number(localStorage.getItem('pax3_'+k));
-let power=get('power',0), level=get('level',1);
-function save(){localStorage.setItem('pax3_power',power);localStorage.setItem('pax3_level',level);render()}
-function render(){document.getElementById('balance').textContent='0';document.getElementById('power').textContent=power+' Power';document.getElementById('level').textContent=level;document.getElementById('giftBtn').disabled=localStorage.getItem('pax3_gift')===new Date().toDateString()}
-function earn(n){power+=n;save();document.getElementById('minerMsg').textContent='Hai guadagnato '+n+' Power!'}
-function rush(){let n=Math.floor(Math.random()*5)+3;power+=n;save();document.getElementById('minerMsg').textContent='Power Rush: hai vinto '+n+' Power!'}
-function gift(){let today=new Date().toDateString();if(localStorage.getItem('pax3_gift')===today)return;power+=5;localStorage.setItem('pax3_gift',today);save();document.getElementById('minerMsg').textContent='Hai ricevuto 5 Power!'}
+const read=(k,d)=>localStorage.getItem('paxcoin_power_v3_'+k)===null?d:Number(localStorage.getItem('paxcoin_power_v3_'+k));
+let power=read('power',0), level=read('level',1);
+function formatPower(v){return v>=1000?(v/1000).toLocaleString('it-IT',{maximumFractionDigits:2})+' TH/s':v.toLocaleString('it-IT')+' GH/s'}
+function save(){localStorage.setItem('paxcoin_power_v3_power',power);localStorage.setItem('paxcoin_power_v3_level',level);render()}
+function render(){
+ document.getElementById('balance').textContent='0 PAX';
+ document.getElementById('power').textContent=formatPower(power);
+ document.getElementById('level').textContent=level;
+ document.getElementById('giftBtn').disabled=localStorage.getItem('paxcoin_power_v3_gift')===new Date().toDateString();
+}
+function earn(n){power+=n;save();document.getElementById('gameMsg').textContent='Hai ottenuto +'+n.toLocaleString('it-IT')+' GH/s!'}
+function rush(){let n=(Math.floor(Math.random()*5)+3)*100;power+=n;save();document.getElementById('gameMsg').textContent='Power Rush: hai vinto +'+n+' GH/s!'}
+function gift(){let today=new Date().toDateString();if(localStorage.getItem('paxcoin_power_v3_gift')===today)return;power+=1000;localStorage.setItem('paxcoin_power_v3_gift',today);save();document.getElementById('gameMsg').textContent='Panda Gift: +1.000 GH/s!'}
 function shopInfo(){alert('Lo shop è ancora in modalità demo. I pagamenti BTC, ETH, DOGE, TRX, USDT e LTC non sono attivi. Non inviare criptovalute.')}
 render();
 </script>
-</body></html>
+</body>
+</html>
