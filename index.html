@@ -1,14 +1,76 @@
-<!doctype html><n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a3a"><title>PAXCOIN</title><style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#344b91,#101a3c 60%,#090f27);color:#f7f8ff;font-family:system-ui,Arial}.wrap{max-width:950px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px}.brand{font-size:25px;font-weight:1000}.brand b{color:#ffd36b}.tag{background:#1e7656;padding:7px 11px;border-radius:20px;font-size:11px}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding:22px;border-radius:24px;background:linear-gradient(130deg,#2c468d,#1b2b5b);border:1px solid #5369a9}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.05;margin:0 0 10px}.hero p,.desc,.small{color:#bac8e9;line-height:1.5}.panda{text-align:center;font-size:clamp(100px,20vw,160px)}.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:900;background:linear-gradient(120deg,#43d5ff,#7ca4ff);color:#07132d;cursor:pointer}.gold{background:linear-gradient(120deg,#ffe28a,#ffb94e)}.pink{background:linear-gradient(120deg,#ffc0e4,#ff8ec8)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.card,.game{background:#17234bf2;border:1px solid #354982;border-radius:18px;padding:15px}.label{font-size:11px;color:#bac8e9;font-weight:800}.num{font-size:23px;font-weight:950;margin:5px 0}.small{font-size:12px}h2{font-size:21px;margin:22px 0 11px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.game{background:linear-gradient(145deg,#223567,#141f45)}.emoji{font-size:35px}.game h3{margin:6px 0}.game p{font-size:12px;color:#bac8e9;min-height:36px}.game button{width:100%}.miner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.bar{height:9px;background:#0b1434;border-radius:9px;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#45d5ff,#ffe078);width:0}.note{font-size:11px;line-height:1.5;color:#aab9df;margin:18px 2px}footer{text-align:center;color:#8394c4;font-size:11px;padding:15px}@media(max-width:650px){.hero{grid-template-columns:1fr;text-align:center}.panda{grid-row:1}.games{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}@media(max-width:390px){.games{grid-template-columns:1fr}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand">🐼 PAX<b>COIN</b></div><div class="tag">● DEMO ONLINE</div></header>
-<section class="hero"><div><h1>Il tuo mondo. Le tue partite. 🐼</h1><p>Gioca ai mini-giochi, raccogli PAX demo e migliora il tuo piccolo miner!</p><button class="btn gold" onclick="tapCoin()">🪙 Raccogli una moneta</button></div><div class="panda">🐼💛</div></section>
-<section class="stats"><div class="card"><div class="label">SALDO</div><div class="num" id="balance">0</div><div class="small">PAX demo</div></div><div class="card"><div class="label">POTENZA MINER</div><div class="num" id="power">1</div><div class="small">punti potenza</div></div><div class="card"><div class="label">LIVELLO</div><div class="num" id="level">1</div><div class="small">esploratore</div></div></section>
-<h2>🎮 Sala giochi</h2><section class="games"><div class="game"><div class="emoji">🪙</div><h3>Coin Tap</h3><p>Tocca la moneta e raccogli punti.</p><button class="btn" onclick="tapCoin()">Gioca</button></div><div class="game"><div class="emoji">⚡</div><h3>Power Rush</h3><p>Una partita veloce per caricare il miner.</p><button class="btn pink" onclick="powerRush()">Avvia</button></div><div class="game"><div class="emoji">🎁</div><h3>Regalo panda</h3><p>Apri il regalo giornaliero demo.</p><button class="btn gold" onclick="gift()">Apri regalo</button></div></section>
-<h2>⛏️ Il tuo miner</h2><section class="card"><div class="miner"><div><div class="label">MINER PANDA — LIVELLO <span id="minerLevel">1</span></div><div class="num"><span id="rate">1</span> potenza</div><div class="small">Accumulo dimostrativo</div></div><div style="font-size:44px">🖥️🐼</div><button class="btn" onclick="collect()">Raccogli</button></div><div class="bar"><span id="progress"></span></div><p class="small" id="progressText">Prossimo livello: 25 PAX</p><button class="btn gold" onclick="upgrade()">Potenziamento — 20 PAX</button></section>
-<p class="note">Versione demo: i PAX sono punti di prova senza valore monetario. Non sono criptovalute e non si possono depositare o prelevare. I progressi sono salvati solo nel browser di questo dispositivo. Account online, classifiche reali e premi richiedono un sistema server dedicato.</p><footer>© PAXCOIN • Play • Mine • Earn</footer></main>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAXCOIN - Play • Mine • Earn</title>
+<style>
+:root{--bg:#10152d;--panel:#1b2344;--panel2:#242e58;--gold:#ffd36a;--text:#f7f8ff;--muted:#b9c2e8;--blue:#6c8cff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#111832,#252052);color:var(--text);font-family:Arial,sans-serif}
+header{padding:24px 16px;text-align:center;background:linear-gradient(110deg,#273b83,#593d91)}
+header .panda{font-size:48px}h1{margin:4px 0;color:#fff;font-size:30px;letter-spacing:2px}header p{margin:6px;color:#e3e7ff}
+main{max-width:900px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid #394574;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 8px 25px #070b1c66}
+h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.stats,.games,.wallet{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.stat,.game,.coin{background:var(--panel2);border-radius:13px;padding:13px}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
+button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(110deg,#6e91ff,#9a71ee);color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 4px 0 0}
+button.gold{background:linear-gradient(110deg,#ffbd54,#e88d35);color:#281b09}button:disabled{opacity:.5}
+.game h3{margin:0 0 8px}.coin{display:flex;align-items:center;gap:8px}.coin .symbol{font-size:25px}.coin strong{display:block}.coin small{color:var(--muted)}
+.notice{background:#302d4e;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px;color:#e6e5f6}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="panda">🐼</div><h1>PAXCOIN</h1><p>PLAY • MINE • EARN</p></header>
+<main>
+<section class="panel">
+<h2>👋 La tua dashboard</h2>
+<div class="stats">
+<div class="stat">Saldo PAX<strong id="balance">0</strong></div>
+<div class="stat">Potenza miner<strong id="power">1 TH/s</strong></div>
+<div class="stat">Livello miner<strong id="level">1</strong></div>
+</div>
+<p class="muted">I PAX sono punti interni alla piattaforma e non sono prelevabili.</p>
+</section>
+<section class="panel">
+<h2>⛏️ Il tuo miner</h2>
+<p>Raccogli i punti generati dal miner dimostrativo.</p>
+<button onclick="collect()">Raccogli PAX</button>
+<button class="gold" onclick="upgrade()">Potenziamento — 20 PAX</button>
+<p class="muted" id="minerMsg">Il miner demo è pronto.</p>
+</section>
+<section class="panel">
+<h2>🎮 Mini-giochi</h2>
+<div class="games">
+<div class="game"><h3>🪙 Coin Tap</h3><p class="muted">Tocca per guadagnare 1 PAX demo.</p><button onclick="earn(1)">Gioca</button></div>
+<div class="game"><h3>⚡ Power Rush</h3><p class="muted">Prova a vincere da 3 a 7 PAX demo.</p><button onclick="rush()">Gioca</button></div>
+<div class="game"><h3>🎁 Panda Gift</h3><p class="muted">Un regalo demo ogni giorno.</p><button id="giftBtn" onclick="gift()">Ritira regalo</button></div>
+</div>
+</section>
+<section class="panel">
+<h2>👛 Wallet — monete supportate</h2>
+<p class="muted">Queste sono le criptovalute previste per i futuri prelievi. I saldi qui sotto sono solo dimostrativi.</p>
+<div class="wallet">
+<div class="coin"><span class="symbol">₿</span><div><strong>BTC</strong><small>Bitcoin · demo</small></div></div>
+<div class="coin"><span class="symbol">Ξ</span><div><strong>ETH</strong><small>Ethereum · demo</small></div></div>
+<div class="coin"><span class="symbol">Ð</span><div><strong>DOGE</strong><small>Dogecoin · demo</small></div></div>
+<div class="coin"><span class="symbol">🔺</span><div><strong>TRX</strong><small>TRON · demo</small></div></div>
+<div class="coin"><span class="symbol">₮</span><div><strong>USDT</strong><small>Tether · demo</small></div></div>
+<div class="coin"><span class="symbol">Ł</span><div><strong>LTC</strong><small>Litecoin · demo</small></div></div>
+</div>
+<p class="notice">I prelievi non sono ancora attivi. Non inviare depositi e non considerare questi saldi denaro reale. I pagamenti in criptovaluta richiederanno un backend sicuro, fondi reali disponibili e verifiche tecniche e legali.</p>
+</section>
+</main>
+<footer>© PAXCOIN · Demo in sviluppo · Play • Mine • Earn</footer>
 <script>
-let balance=+(localStorage.pax2_balance||0),power=+(localStorage.pax2_power||1),level=+(localStorage.pax2_level||1),giftDate=localStorage.pax2_gift||'';
-function save(){localStorage.pax2_balance=balance;localStorage.pax2_power=power;localStorage.pax2_level=level;render()}
-function render(){document.getElementById('balance').textContent=balance.toLocaleString('it-IT');document.getElementById('power').textContent=power;document.getElementById('rate').textContent=power;document.getElementById('level').textContent=level;document.getElementById('minerLevel').textContent=power;let v=balance%25;document.getElementById('progress').style.width=(v/25*100)+'%';document.getElementById('progressText').textContent='Prossimo livello: '+(25-v)+' PAX'}
-function add(n){balance+=n;level=Math.floor(balance/25)+1;save()}function tapCoin(){add(1)}function powerRush(){let n=3+Math.floor(Math.random()*5);add(n);alert('Bella partita! Hai raccolto '+n+' PAX demo.')}function gift(){let d=new Date().toISOString().slice(0,10);if(giftDate===d){alert('Il regalo di oggi è già stato aperto. Torna domani!');return}giftDate=d;localStorage.pax2_gift=d;add(5);alert('Il panda ti regala 5 PAX demo! 🐼')}function collect(){add(power)}function upgrade(){if(balance<20){alert('Ti servono 20 PAX demo. Gioca per raccoglierli!');return}balance-=20;power++;save();alert('Miner potenziato! ⚡')}render();
-</script></body></html>
+const get=(k,d)=>localStorage.getItem('pax2_'+k)===null?d:Number(localStorage.getItem('pax2_'+k));
+let balance=get('balance',0), power=get('power',1), level=get('level',1);
+function save(){localStorage.setItem('pax2_balance',balance);localStorage.setItem('pax2_power',power);localStorage.setItem('pax2_level',level);render()}
+function render(){document.getElementById('balance').textContent=balance;document.getElementById('power').textContent=power+' TH/s';document.getElementById('level').textContent=level;document.getElementById('giftBtn').disabled=localStorage.getItem('pax2_gift')===new Date().toDateString()}
+function earn(n){balance+=n;save()}
+function rush(){let n=Math.floor(Math.random()*5)+3;balance+=n;save();document.getElementById('minerMsg').textContent='Power Rush: hai vinto '+n+' PAX demo!'}
+function collect(){let n=Math.max(1,power);balance+=n;save();document.getElementById('minerMsg').textContent='Hai raccolto '+n+' PAX demo.'}
+function upgrade(){if(balance<20){document.getElementById('minerMsg').textContent='Ti servono 20 PAX demo per il potenziamento.';return}balance-=20;power+=1;level+=1;save();document.getElementById('minerMsg').textContent='Miner potenziato!'}
+function gift(){let today=new Date().toDateString();if(localStorage.getItem('pax2_gift')===today)return;balance+=5;localStorage.setItem('pax2_gift',today);save();document.getElementById('minerMsg').textContent='Hai ricevuto 5 PAX demo!'}
+render();
+</script>
+</body></html>
