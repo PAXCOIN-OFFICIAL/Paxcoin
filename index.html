@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -5,56 +6,430 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAXCOIN - Play • Mine • Earn</title>
 <style>
-:root{--bg:#10152d;--panel:#1b2344;--panel2:#242e58;--gold:#ffd36a;--text:#f7f8ff;--muted:#b9c2e8}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#111832,#252052);color:var(--text);font-family:Arial,sans-serif}
-header{padding:24px 16px;text-align:center;background:linear-gradient(110deg,#273b83,#593d91)}
-.panda{font-size:48px}h1{margin:4px 0;font-size:30px;letter-spacing:2px}header p{margin:6px;color:#e3e7ff}
-main{max-width:900px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid #394574;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 8px 25px #070b1c66}
-h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.stats,.games,.wallet,.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.stat,.game,.coin,.miner{background:var(--panel2);border-radius:13px;padding:13px}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
-button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(110deg,#6e91ff,#9a71ee);color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 4px 0 0}
-button.gold{background:linear-gradient(110deg,#ffbd54,#e88d35);color:#281b09}button:disabled{opacity:.5}
-.game h3,.miner h3{margin:0 0 8px}.coin{display:flex;align-items:center;gap:8px}.coin .symbol{font-size:25px}.coin strong{display:block}.coin small{color:var(--muted)}
-.miner .price{color:var(--gold);font-weight:bold;font-size:17px;margin:10px 0}
-.notice{background:#302d4e;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px;color:#e6e5f6}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+:root{
+ --bg:#10152d;--panel:#1b2344;--panel2:#242e58;
+ --gold:#ffd36a;--text:#f7f8ff;--muted:#b9c2e8;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:linear-gradient(150deg,#111832,#252052);
+ color:var(--text);font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 15px;text-align:center;
+ background:linear-gradient(110deg,#273b83,#593d91);
+}
+.panda{font-size:52px}
+h1{margin:5px;font-size:30px;letter-spacing:2px}
+header p{color:#e3e7ff}
+main{max-width:900px;margin:auto;padding:15px}
+.panel{
+ background:var(--panel);border:1px solid #394574;
+ border-radius:17px;padding:17px;margin:14px 0;
+ box-shadow:0 8px 25px #070b1c66;
+}
+h2{font-size:20px;margin:0 0 14px}
+h3{margin:0 0 9px}
+.muted{color:var(--muted);font-size:13px}
+.stats,.games,.shop,.wallet{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:10px;
+}
+.stat,.game,.miner,.coin{
+ background:var(--panel2);padding:14px;border-radius:13px;
+}
+.stat strong{
+ display:block;color:var(--gold);font-size:22px;margin-top:8px;
+}
+button{
+ border:0;border-radius:11px;padding:12px 15px;
+ background:linear-gradient(110deg,#6e91ff,#9a71ee);
+ color:white;font-size:14px;font-weight:bold;cursor:pointer;
+ margin:5px 4px 5px 0;
+}
+button.gold{
+ background:linear-gradient(110deg,#ffbd54,#e88d35);
+ color:#281b09;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{
+ display:block;width:100%;padding:13px;margin:9px 0;
+ border:1px solid #59658e;border-radius:10px;
+ background:#111832;color:white;font-size:15px;
+}
+.notice{
+ background:#302d4e;border-left:4px solid var(--gold);
+ border-radius:8px;padding:12px;font-size:13px;
+}
+.coin{display:flex;align-items:center;gap:10px}
+.symbol{font-size:25px}
+.price{color:var(--gold);font-weight:bold;margin:10px 0}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 </style>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <script>
-window.paxSupabase = window.supabase.createClient(
-  "https://eoknxgucrzsjvgiictup.supabase.co",
-  "sb_publishable_MFdpx3bS9sacXcbDnFCrYA_ZntvobBq"
-);
- </script>
 </head>
 <body>
-<header><div class="panda">🐼</div><h1>PAXCOIN</h1><p>PLAY • MINE • EARN</p></header>
+
+<header>
+ <div class="panda">🐼</div>
+ <h1>PAXCOIN</h1>
+ <p>PLAY • MINE • EARN</p>
+</header>
+
 <main>
+
 <section class="panel">
-<h2>👋 La tua dashboard</h2>
-<div class="stats">
-<div class="stat">Saldo PAX<strong id="balance">0 PAX</strong></div>
-<div class="stat">Potenza totale<strong id="power">0 GH/s</strong></div>
-<div class="stat">Livello miner<strong id="level">1</strong></div>
-</div>
-<p class="muted">PAX è una valuta interna: per ora non è minabile e non è prelevabile. La potenza si guadagna giocando.</p>
+ <h2>👋 La tua dashboard</h2>
+ <div class="stats">
+  <div class="stat">Saldo PAX<strong id="balance">0 PAX</strong></div>
+  <div class="stat">Potenza totale<strong id="power">0 GH/s</strong></div>
+  <div class="stat">Livello miner<strong id="level">1</strong></div>
+ </div>
+ <p class="muted">PAX è una valuta interna alla piattaforma. Non è attualmente minabile o prelevabile.</p>
 </section>
+
 <section class="panel">
-<h2>⛏️ Potenza di mining</h2>
-<p>La potenza viene mostrata in GH/s e passa automaticamente a TH/s quando raggiunge 1.000 GH/s.</p>
-<div class="notice">La potenza ottenuta nei giochi è dimostrativa e non genera ancora criptovalute reali. Il mining reale non è attivo.</div>
+ <h2>⛏️ Mining</h2>
+ <p>Accumula potenza giocando ai mini-giochi.</p>
+ <div class="notice">
+  PAXCOIN è attualmente una demo. La potenza mostrata non produce criptovalute reali.
+ </div>
 </section>
+
 <section class="panel">
-<h2>🎮 Mini-giochi</h2>
-<div class="games">
-<div class="game"><h3>🪙 Coin Tap</h3><p class="muted">Ogni partita: +100 GH/s.</p><button onclick="earn(100)">Gioca · +100 GH/s</button></div>
-<div class="game"><h3>⚡ Power Rush</h3><p class="muted">Vinci da +300 a +700 GH/s.</p><button onclick="rush()">Gioca</button></div>
-<div class="game"><h3>🎁 Panda Gift</h3><p class="muted">Un regalo giornaliero: +1.000 GH/s.</p><button id="giftBtn" onclick="gift()">Ritira regalo</button></div>
-</div>
-<p class="muted" id="gameMsg">Gioca per aumentare la tua potenza.</p>
+ <h2>🎮 Mini-giochi</h2>
+ <div class="games">
+  <div class="game">
+   <h3>🪙 Coin Tap</h3>
+   <p class="muted">Ricompensa: 100 GH/s</p>
+   <button id="earnBtn" onclick="performAction('earn')">Gioca</button>
+  </div>
+  <div class="game">
+   <h3>⚡ Power Rush</h3>
+   <p class="muted">Ricompensa: 300–700 GH/s</p>
+   <button id="rushBtn" onclick="performAction('rush')">Gioca</button>
+  </div>
+  <div class="game">
+   <h3>🎁 Panda Gift</h3>
+   <p class="muted">Regalo giornaliero: 1.000 GH/s</p>
+   <button id="giftBtn" onclick="performAction('gift')">Ritira regalo</button>
+  </div>
+ </div>
+ <p id="gameMsg" class="muted">Accedi per giocare.</p>
 </section>
+
 <section class="panel">
-<h2>🛒 PAXCOIN Shop</h2>
-<p class="muted">I miner potranno essere acquistati con BTC, ETH, DOGE, TRX, USDT e LTC. Prezzi e acquisti reali non sono ancora attivi.</p>
-<div class="shop">
-<div class="miner"><h3>🐼 Miner Base</h3><p class="muted">Per iniziare la tua 
+ <h2>🛒 PAXCOIN Shop</h2>
+ <p class="muted">Vetrina dimostrativa dei miner.</p>
+ <div class="shop">
+  <div class="miner">
+   <h3>🐼 Miner Base</h3>
+   <p class="muted">Miner iniziale</p>
+   <div class="price">Prezzo da definire</div>
+   <button onclick="shopInfo()">Dettagli</button>
+  </div>
+  <div class="miner">
+   <h3>⚡ Miner Avanzato</h3>
+   <p class="muted">Miner potenziato</p>
+   <div class="price">Prezzo da definire</div>
+   <button onclick="shopInfo()">Dettagli</button>
+  </div>
+  <div class="miner">
+   <h3>🚀 Miner Premium</h3>
+   <p class="muted">Miner di livello superiore</p>
+   <div class="price">Prezzo da definire</div>
+   <button onclick="shopInfo()">Dettagli</button>
+  </div>
+ </div>
+ <p class="muted">Criptovalute previste per gli acquisti: BTC, ETH, DOGE, TRX, USDT e LTC.</p>
+ <div class="notice">Acquisti e pagamenti non sono ancora attivi. Non inviare criptovalute.</div>
+</section>
+
+<section class="panel">
+ <h2>👛 Wallet</h2>
+ <div class="wallet">
+  <div class="coin"><span class="symbol">₿</span><strong>BTC</strong></div>
+  <div class="coin"><span class="symbol">Ξ</span><strong>ETH</strong></div>
+  <div class="coin"><span class="symbol">Ð</span><strong>DOGE</strong></div>
+  <div class="coin"><span class="symbol">🔺</span><strong>TRX</strong></div>
+  <div class="coin"><span class="symbol">₮</span><strong>USDT</strong></div>
+  <div class="coin"><span class="symbol">Ł</span><strong>LTC</strong></div>
+ </div>
+ <p class="muted">Prelievi previsti inizialmente in BTC ed ETH. Non sono ancora disponibili.</p>
+</section>
+
+<section class="panel">
+ <h2>👤 Account PAXCOIN</h2>
+ <input id="authEmail" type="email" placeholder="La tua email" autocomplete="email">
+ <input id="authPassword" type="password" placeholder="La tua password" autocomplete="current-password">
+ <button onclick="registerUser()">Registrati</button>
+ <button onclick="loginUser()">Accedi</button>
+ <button onclick="logoutUser()">Esci</button>
+ <p id="authMsg" class="muted">Registrati o accedi al tuo account.</p>
+</section>
+
+</main>
+
+<footer>© PAXCOIN · Demo in sviluppo · Play • Mine • Earn</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+
+const SUPABASE_URL = "https://eoknxgucrzsjvgiictup.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MFdpx3bS9sacXcbDnFCrYA_ZntvobBq";
+
+let paxSupabase = null;
+let power = 0;
+let level = 1;
+let paxBalance = 0;
+let actionBusy = false;
+
+function el(id){
+ return document.getElementById(id);
+}
+
+function formatPower(value){
+ const n = Number(value) || 0;
+ if(n >= 1000){
+  return (n / 1000).toLocaleString('it-IT',{maximumFractionDigits:2}) + ' TH/s';
+ }
+ return n.toLocaleString('it-IT') + ' GH/s';
+}
+
+function render(){
+ el('balance').textContent =
+  paxBalance.toLocaleString('it-IT') + ' PAX';
+ el('power').textContent = formatPower(power);
+ el('level').textContent = level;
+}
+
+function authMessage(message){
+ el('authMsg').textContent = message;
+}
+
+function gameMessage(message){
+ el('gameMsg').textContent = message;
+}
+
+function setButtons(disabled){
+ ['earnBtn','rushBtn','giftBtn'].forEach(id=>{
+  el(id).disabled = disabled;
+ });
+}
+
+async function loadProfile(){
+ const {data:{user},error:userError} =
+  await paxSupabase.auth.getUser();
+
+ if(userError || !user){
+  authMessage('Accedi per caricare il profilo.');
+  return false;
+ }
+
+ const {data,error} = await paxSupabase
+  .from('Profiles')
+  .select('pax_balance, Power, Level')
+  .eq('user_id',user.id)
+  .single();
+
+ if(error){
+  authMessage('Errore profilo: ' + error.message);
+  return false;
+ }
+
+ paxBalance = Number(data.pax_balance) || 0;
+ power = Number(data.Power) || 0;
+ level = Number(data.Level) || 1;
+
+ render();
+ return true;
+}
+
+async function registerUser(){
+ const email = el('authEmail').value.trim();
+ const password = el('authPassword').value;
+
+ if(!email || password.length < 6){
+  authMessage('Inserisci email e password di almeno 6 caratteri.');
+  return;
+ }
+
+ authMessage('Registrazione in corso...');
+
+ try{
+  const {data,error} = await paxSupabase.auth.signUp({
+   email:email,
+   password:password,
+   options:{
+    emailRedirectTo:'https://paxcoin-official.github.io/Paxcoin/'
+   }
+  });
+
+  if(error){
+   authMessage('Errore registrazione: ' + error.message);
+   return;
+  }
+
+  if(data.session){
+   await loadProfile();
+   authMessage('Registrazione completata!');
+  }else{
+   authMessage('Registrazione inviata. Controlla la tua email e conferma l’indirizzo.');
+  }
+ }catch(error){
+  authMessage('Errore: ' + error.message);
+ }
+}
+
+async function loginUser(){
+ const email = el('authEmail').value.trim();
+ const password = el('authPassword').value;
+
+ if(!email || !password){
+  authMessage('Inserisci email e password.');
+  return;
+ }
+
+ authMessage('Accesso in corso...');
+
+ try{
+  const {error} = await paxSupabase.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
+
+  if(error){
+   authMessage('Errore accesso: ' + error.message);
+   return;
+  }
+
+  const loaded = await loadProfile();
+
+  if(loaded){
+   authMessage('Accesso effettuato! Benvenuto su PAXCOIN.');
+   gameMessage('Account collegato. Puoi giocare!');
+  }
+ }catch(error){
+  authMessage('Errore accesso: ' + error.message);
+ }
+}
+
+async function logoutUser(){
+ try{
+  const {error} = await paxSupabase.auth.signOut();
+
+  if(error){
+   authMessage('Errore uscita: ' + error.message);
+   return;
+  }
+
+  power = 0;
+  level = 1;
+  paxBalance = 0;
+  render();
+  authMessage('Sei uscito dal tuo account.');
+  gameMessage('Accedi per giocare.');
+ }catch(error){
+  authMessage('Errore: ' + error.message);
+ }
+}
+
+async function performAction(action){
+ if(actionBusy) return;
+
+ actionBusy = true;
+ setButtons(true);
+ gameMessage('Salvataggio in corso...');
+
+ try{
+  const {data:{session},error:sessionError} =
+   await paxSupabase.auth.getSession();
+
+  if(sessionError || !session){
+   gameMessage('Devi accedere prima di giocare.');
+   return;
+  }
+
+  const {data,error} = await paxSupabase.rpc(
+   'pax_apply_action',
+   {p_action:action}
+  );
+
+  if(error){
+   if(error.message.includes('gift_already_claimed')){
+    gameMessage('Hai già ritirato il Panda Gift di oggi.');
+   }else{
+    gameMessage('Errore salvataggio: ' + error.message);
+   }
+   return;
+  }
+
+  const result = Array.isArray(data) ? data[0] : data;
+
+  if(!result || result.success !== true){
+   gameMessage('Risposta del server non valida.');
+   return;
+  }
+
+  power = Number(result.Power) || 0;
+  level = Number(result.Level) || 1;
+  render();
+
+  gameMessage(
+   'Salvataggio completato! +' +
+   Number(result.reward).toLocaleString('it-IT') + ' GH/s.'
+  );
+
+ }catch(error){
+  gameMessage('Errore: ' + error.message);
+ }finally{
+  actionBusy = false;
+  setButtons(false);
+ }
+}
+
+function shopInfo(){
+ alert('Lo shop è in modalità dimostrativa. Gli acquisti non sono attivi.');
+}
+
+async function initializePaxcoin(){
+ render();
+
+ if(!window.supabase || !window.supabase.createClient){
+  authMessage('Errore caricamento collegamento Supabase. Ricarica la pagina.');
+  return;
+ }
+
+ try{
+  paxSupabase = window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+  );
+
+  const {data,error} = await paxSupabase.auth.getSession();
+
+  if(error){
+   authMessage('Errore sessione: ' + error.message);
+   return;
+  }
+
+  if(data.session){
+   const loaded = await loadProfile();
+
+   if(loaded){
+    authMessage('Account già collegato. Benvenuto!');
+    gameMessage('Account collegato. Puoi giocare!');
+   }
+  }else{
+   authMessage('Registrati o accedi al tuo account.');
+  }
+
+ }catch(error){
+  authMessage('Errore inizializzazione: ' + error.message);
+ }
+}
+
+initializePaxcoin();
+</script>
+</body>
+</html>
