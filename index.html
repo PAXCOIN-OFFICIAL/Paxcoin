@@ -32,7 +32,7 @@ window.paxSupabase = window.supabase.createClient(
 <main>
 <section class="panel">
 <h2>👋 La tua dashboard</h2>
-<div class="stats">
+<div 
 <div class="stat">Saldo PAX<strong id="balance">0 PAX</strong></div>
 <div class="stat">Potenza totale<strong id="power">0 GH/s</strong></div>
 <div class="stat">Livello miner<strong id="level">1</strong></div>
@@ -77,6 +77,15 @@ window.paxSupabase = window.supabase.createClient(
 <p class="notice">Prelievi previsti inizialmente solo in BTC ed ETH. I prelievi non sono ancora attivi: serviranno un backend sicuro, fondi reali disponibili e verifiche tecniche e legali.</p>
 </section>
 </main>
+ <section class="panel">
+<h2>👤 Account PAXCOIN</h2>
+<input id="authEmail" type="email" placeholder="La tua email">
+<input id="authPassword" type="password" placeholder="La tua password">
+<button onclick="registerUser()">Registrati</button>
+<button onclick="loginUser()">Accedi</button>
+<button onclick="logoutUser()">Esci</button>
+<p id="authMsg" class="muted">Registrati o accedi al tuo account.</p>
+</section>
 <footer>© PAXCOIN · Demo in sviluppo · Play • Mine • Earn</footer>
 <script>
 const read=(k,d)=>localStorage.getItem('paxcoin_power_v3_'+k)===null?d:Number(localStorage.getItem('paxcoin_power_v3_'+k));
@@ -93,6 +102,35 @@ function earn(n){power+=n;save();document.getElementById('gameMsg').textContent=
 function rush(){let n=(Math.floor(Math.random()*5)+3)*100;power+=n;save();document.getElementById('gameMsg').textContent='Power Rush: hai vinto +'+n+' GH/s!'}
 function gift(){let today=new Date().toDateString();if(localStorage.getItem('paxcoin_power_v3_gift')===today)return;power+=1000;localStorage.setItem('paxcoin_power_v3_gift',today);save();document.getElementById('gameMsg').textContent='Panda Gift: +1.000 GH/s!'}
 function shopInfo(){alert('Lo shop è ancora in modalità demo. I pagamenti BTC, ETH, DOGE, TRX, USDT e LTC non sono attivi. Non inviare criptovalute.')}
+ async function registerUser(){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  const msg=document.getElementById('authMsg');
+
+  if(!email||password.length<6){
+    msg.textContent='Inserisci email e password di almeno 6 caratteri.';
+    return;
+  }
+
+  const {error}=await window.paxSupabase.auth.signUp({email,password});
+
+  msg.textContent=error?error.message:'Registrazione inviata! Controlla la tua email per confermare.';
+}
+
+async function loginUser(){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  const msg=document.getElementById('authMsg');
+
+  const {data,error}=await window.paxSupabase.auth.signInWithPassword({email,password});
+
+  msg.textContent=error?error.message:'Accesso effettuato! Benvenuto su PAXCOIN.';
+}
+
+async function logoutUser(){
+  const {error}=await window.paxSupabase.auth.signOut();
+  document.getElementById('authMsg').textContent=error?error.message:'Sei uscito dal tuo account.';
+}
 render();
 </script>
 </body>
