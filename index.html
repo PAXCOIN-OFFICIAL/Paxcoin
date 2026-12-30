@@ -10,11 +10,12 @@
 header{padding:24px 16px;text-align:center;background:linear-gradient(110deg,#273b83,#593d91)}
 header .panda{font-size:48px}h1{margin:4px 0;color:#fff;font-size:30px;letter-spacing:2px}header p{margin:6px;color:#e3e7ff}
 main{max-width:900px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid #394574;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 8px 25px #070b1c66}
-h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.stats,.games,.wallet{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.stat,.game,.coin{background:var(--panel2);border-radius:13px;padding:13px}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
+h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.stats,.games,.wallet,.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.stat,.game,.coin,.miner{background:var(--panel2);border-radius:13px;padding:13px}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
 button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(110deg,#6e91ff,#9a71ee);color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 4px 0 0}
 button.gold{background:linear-gradient(110deg,#ffbd54,#e88d35);color:#281b09}button:disabled{opacity:.5}
-.game h3{margin:0 0 8px}.coin{display:flex;align-items:center;gap:8px}.coin .symbol{font-size:25px}.coin strong{display:block}.coin small{color:var(--muted)}
+.game h3,.miner h3{margin:0 0 8px}.coin{display:flex;align-items:center;gap:8px}.coin .symbol{font-size:25px}.coin strong{display:block}.coin small{color:var(--muted)}
+.miner .price{color:var(--gold);font-weight:bold;font-size:17px;margin:10px 0}
 .notice{background:#302d4e;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px;color:#e6e5f6}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </style>
@@ -47,6 +48,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </div>
 </section>
 <section class="panel">
+<h2>🛒 PAXCOIN Shop</h2>
+<p class="muted">Scegli il miner che vorresti acquistare. I prezzi e gli acquisti reali non sono ancora attivi.</p>
+<div class="shop">
+<div class="miner"><h3>🐼 Miner Base</h3><p class="muted">Per iniziare la tua avventura.</p><div class="price">Prezzo da definire</div><button onclick="shopInfo()">Acquista</button></div>
+<div class="miner"><h3>⚡ Miner Avanzato</h3><p class="muted">Più potenza per il tuo account.</p><div class="price">Prezzo da definire</div><button onclick="shopInfo()">Acquista</button></div>
+<div class="miner"><h3>🚀 Miner Premium</h3><p class="muted">Il miner di livello superiore.</p><div class="price">Prezzo da definire</div><button onclick="shopInfo()">Acquista</button></div>
+</div>
+<p class="muted">Metodi di pagamento previsti: BTC · ETH · TRX.</p>
+<p class="notice">Questa è una vetrina dimostrativa: i pulsanti non inviano pagamenti e non attivano miner reali. Prima degli acquisti veri serviranno un servizio di pagamento, verifica automatica delle transazioni, gestione rimborsi e misure di sicurezza.</p>
+</section>
+<section class="panel">
 <h2>👛 Wallet — monete supportate</h2>
 <p class="muted">Queste sono le criptovalute previste per i futuri prelievi. I saldi qui sotto sono solo dimostrativi.</p>
 <div class="wallet">
@@ -71,6 +83,7 @@ function rush(){let n=Math.floor(Math.random()*5)+3;balance+=n;save();document.g
 function collect(){let n=Math.max(1,power);balance+=n;save();document.getElementById('minerMsg').textContent='Hai raccolto '+n+' PAX demo.'}
 function upgrade(){if(balance<20){document.getElementById('minerMsg').textContent='Ti servono 20 PAX demo per il potenziamento.';return}balance-=20;power+=1;level+=1;save();document.getElementById('minerMsg').textContent='Miner potenziato!'}
 function gift(){let today=new Date().toDateString();if(localStorage.getItem('pax2_gift')===today)return;balance+=5;localStorage.setItem('pax2_gift',today);save();document.getElementById('minerMsg').textContent='Hai ricevuto 5 PAX demo!'}
+function shopInfo(){alert('Il negozio è ancora in modalità demo. I pagamenti BTC, ETH e TRX non sono attivi. Non inviare criptovalute.')}
 render();
 </script>
 </body></html>
