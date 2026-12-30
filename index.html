@@ -93,7 +93,7 @@ let power=read('power',0), level=read('level',1);
 function formatPower(v){return v>=1000?(v/1000).toLocaleString('it-IT',{maximumFractionDigits:2})+' TH/s':v.toLocaleString('it-IT')+' GH/s'}
 function save(){localStorage.setItem('paxcoin_power_v3_power',power);localStorage.setItem('paxcoin_power_v3_level',level);render()}
 function render(){
- document.document.getElementById('balance').textContent=(window.paxBalance ?? 0).toLocaleString('it-IT')+' PAX';
+ document.getElementById('balance').textContent=(window.paxBalance ?? 0).toLocaleString('it-IT')+' PAX';
  document.getElementById('power').textContent=formatPower(power);
  document.getElementById('level').textContent=level;
  document.getElementById('giftBtn').disabled=localStorage.getItem('paxcoin_power_v3_gift')===new Date().toDateString();
@@ -116,11 +116,13 @@ function render(){
     document.getElementById('authMsg').textContent='Errore caricamento profilo: '+error.message;
     return;
   }
-  document.window.paxBalance=Number(data.pax_balance);
+  window.paxBalance=Number(data.pax_balance);
 document.getElementById('balance').textContent=window.paxBalance.toLocaleString('it-IT')+' PAX';
-  document.window.paxPower=Number(data.Power);
+  window.paxPower=Number(data.Power);
 document.getElementById('power').textContent=formatPower(window.paxPower);
-  document.getElementById('level').textContent=data.Level
+  power = Number(data.Power);
+  level = Number(data.Level);
+  render();
  }
 function earn(n){power+=n;save();document.getElementById('gameMsg').textContent='Hai ottenuto +'+n.toLocaleString('it-IT')+' GH/s!'}
 function rush(){let n=(Math.floor(Math.random()*5)+3)*100;power+=n;save();document.getElementById('gameMsg').textContent='Power Rush: hai vinto +'+n+' GH/s!'}
