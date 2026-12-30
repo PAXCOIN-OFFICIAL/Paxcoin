@@ -167,26 +167,114 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
  <p id="authMsg" class="muted">Registrati o accedi al tuo account.</p>
 </section>
  
+
 <section class="panel" id="miningRoom">
-  <h2>🐼 Mining Room</h2>
-  <p class="muted">La tua stanza personale dei miner</p>
+  <style>
+    #miningRoom {
+      background:linear-gradient(145deg,#101936,#252052);
+      border:1px solid #6255a8;
+      box-shadow:0 0 25px #735cff40;
+      border-radius:18px;
+      overflow:hidden;
+    }
+    #miningRoom .room-header {
+      text-align:center;
+      padding:15px 5px;
+      background:radial-gradient(ellipse at center,#39458a,#171d3d 75%);
+      border-radius:14px;
+      margin-bottom:15px;
+    }
+    #miningRoom .room-header h2 {
+      color:#fff;
+      text-shadow:0 0 12px #9d7cff;
+    }
+    #miningRoom .room-shelf {
+      margin:18px 0;
+      padding:12px 8px 15px;
+      border-radius:14px;
+      background:linear-gradient(180deg,#344477,#1a2348 75%,#111832);
+      border:2px solid #7183c7;
+      box-shadow:0 7px 0 #0b1027,0 0 16px #6578ff40;
+    }
+    #miningRoom .shelf-title {
+      color:#ffd36a;
+      font-weight:bold;
+      text-align:center;
+      margin-bottom:12px;
+      letter-spacing:1px;
+    }
+    #miningRoom .mine-slots {
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:7px;
+    }
+    #miningRoom .mine-slot {
+      min-width:0;
+      min-height:95px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:linear-gradient(145deg,#263768,#101832);
+      border:1px dashed #8295e5;
+      border-radius:10px;
+      padding:5px 2px;
+      color:#d5ddff;
+      font-size:11px;
+      box-shadow:inset 0 0 12px #718aff20;
+    }
+    #miningRoom .mine-slot .empty-icon {
+      font-size:25px;
+      color:#aab8ff;
+      margin-bottom:5px;
+    }
+    #miningRoom .room-note {
+      text-align:center;
+      color:#b9c5ed;
+      font-size:12px;
+      margin-top:15px;
+    }
+    @media(max-width:420px) {
+      #miningRoom .mine-slots {gap:4px}
+      #miningRoom .mine-slot {font-size:9px;min-height:80px}
+      #miningRoom .mine-slot .empty-icon {font-size:21px}
+    }
+  </style>
 
-  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px">
-
-    <div class="panel">📦<br>Posto 1</div>
-    <div class="panel">📦<br>Posto 2</div>
-    <div class="panel">📦<br>Posto 3</div>
-    <div class="panel">📦<br>Posto 4</div>
-    <div class="panel">📦<br>Posto 5</div>
-    <div class="panel">📦<br>Posto 6</div>
-    <div class="panel">📦<br>Posto 7</div>
-    <div class="panel">📦<br>Posto 8</div>
-    <div class="panel">📦<br>Posto 9</div>
-    <div class="panel">📦<br>Posto 10</div>
-
+  <div class="room-header">
+    <h2>🐼 Mining Room</h2>
+    <p>La tua base personale PAXCOIN</p>
+    <p>⚡ 10 posti disponibili</p>
   </div>
-  <p class="muted">10 posti disponibili per i tuoi miner.</p>
+
+  <div class="room-shelf">
+    <div class="shelf-title">⚡ SCAFFALE 1</div>
+    <div class="mine-slots">
+      <div class="mine-slot" id="slot1"><span class="empty-icon">＋</span>Posto 1</div>
+      <div class="mine-slot" id="slot2"><span class="empty-icon">＋</span>Posto 2</div>
+      <div class="mine-slot" id="slot3"><span class="empty-icon">＋</span>Posto 3</div>
+      <div class="mine-slot" id="slot4"><span class="empty-icon">＋</span>Posto 4</div>
+      <div class="mine-slot" id="slot5"><span class="empty-icon">＋</span>Posto 5</div>
+    </div>
+  </div>
+
+  <div class="room-shelf">
+    <div class="shelf-title">🚀 SCAFFALE 2</div>
+    <div class="mine-slots">
+      <div class="mine-slot" id="slot6"><span class="empty-icon">＋</span>Posto 6</div>
+      <div class="mine-slot" id="slot7"><span class="empty-icon">＋</span>Posto 7</div>
+      <div class="mine-slot" id="slot8"><span class="empty-icon">＋</span>Posto 8</div>
+      <div class="mine-slot" id="slot9"><span class="empty-icon">＋</span>Posto 9</div>
+      <div class="mine-slot" id="slot10"><span class="empty-icon">＋</span>Posto 10</div>
+    </div>
+  </div>
+
+  <p class="room-note">
+    🐼 La tua Mining Room è pronta per ospitare i miner!
+  </p>
 </section>
+
 </main>
 
 <footer>© PAXCOIN · Demo in sviluppo · Play • Mine • Earn</footer>
