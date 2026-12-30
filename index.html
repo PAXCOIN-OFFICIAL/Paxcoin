@@ -112,7 +112,13 @@ function shopInfo(){alert('Lo shop è ancora in modalità demo. I pagamenti BTC,
     return;
   }
 
-  const {error}=await window.paxSupabase.auth.signUp({email,password});
+  const {error}=await window.paxSupabase.auth.signUp({
+  email,
+  password,
+  options:{
+    emailRedirectTo:'https://paxcoin-official.github.io/Paxcoin/'
+  }
+});
 
   msg.textContent=error?error.message:'Registrazione inviata! Controlla la tua email per confermare.';
 }
