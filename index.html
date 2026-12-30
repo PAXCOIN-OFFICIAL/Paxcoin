@@ -93,11 +93,35 @@ let power=read('power',0), level=read('level',1);
 function formatPower(v){return v>=1000?(v/1000).toLocaleString('it-IT',{maximumFractionDigits:2})+' TH/s':v.toLocaleString('it-IT')+' GH/s'}
 function save(){localStorage.setItem('paxcoin_power_v3_power',power);localStorage.setItem('paxcoin_power_v3_level',level);render()}
 function render(){
- document.getElementById('balance').textContent='0 PAX';
+ document.document.getElementById('balance').textContent=(window.paxBalance ?? 0).toLocaleString('it-IT')+' PAX';
  document.getElementById('power').textContent=formatPower(power);
  document.getElementById('level').textContent=level;
  document.getElementById('giftBtn').disabled=localStorage.getItem('paxcoin_power_v3_gift')===new Date().toDateString();
 }
+ async function loadProfile(){
+  const {data:{user},error:userError}=await window.paxSupabase.auth.getUser();
+
+  if(userError||!user){
+    document.getElementById('authMsg').textContent='Accedi per caricare il tuo profilo.';
+    return;
+  }
+
+  const {data,error}=await window.paxSupabase
+    .from('Profiles')
+    .select('pax_balance, Power, Level')
+    .eq('user_id',user.id)
+    .single();
+
+  if(error){
+    document.getElementById('authMsg').textContent='Errore caricamento profilo: '+error.message;
+    return;
+  }
+  document.window.paxBalance=Number(data.pax_balance);
+document.getElementById('balance').textContent=window.paxBalance.toLocaleString('it-IT')+' PAX';
+  document.window.paxPower=Number(data.Power);
+document.getElementById('power').textContent=formatPower(window.paxPower);
+  document.getElementById('level').textContent=data.Level
+ }
 function earn(n){power+=n;save();document.getElementById('gameMsg').textContent='Hai ottenuto +'+n.toLocaleString('it-IT')+' GH/s!'}
 function rush(){let n=(Math.floor(Math.random()*5)+3)*100;power+=n;save();document.getElementById('gameMsg').textContent='Power Rush: hai vinto +'+n+' GH/s!'}
 function gift(){let today=new Date().toDateString();if(localStorage.getItem('paxcoin_power_v3_gift')===today)return;power+=1000;localStorage.setItem('paxcoin_power_v3_gift',today);save();document.getElementById('gameMsg').textContent='Panda Gift: +1.000 GH/s!'}
@@ -131,6 +155,7 @@ async function loginUser(){
   const {data,error}=await window.paxSupabase.auth.signInWithPassword({email,password});
 
   msg.textContent=error?error.message:'Accesso effettuato! Benvenuto su PAXCOIN.';
+ if(!error) await loadProfile();
 }
 
 async function logoutUser(){
@@ -138,6 +163,9 @@ async function logoutUser(){
   document.getElementById('authMsg').textContent=error?error.message:'Sei uscito dal tuo account.';
 }
 render();
+ window.paxSupabase.auth.getSession().then(({data})=>{
+  if(data.session) loadProfile();
+});
 </script>
 </body>
 </html>
