@@ -578,6 +578,42 @@ async function performAction(action){
   button.textContent = '⚡ ATTIVA TUTTI I MINER';
  }
 }
+ async function loadMiners(){
+  const {data:{session}} =
+    await paxSupabase.auth.getSession();
+
+  if(!session) return;
+
+  const {data,error} = await paxSupabase
+    .from('pax_miners')
+    .select('*')
+    .order('slot');
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  for(let i=1;i<=10;i++){
+    const slot = document.getElementById('slot'+i);
+    if(!slot) continue;
+
+    slot.textContent = 'Slot '+i+' - Vuoto';
+    slot.style.color = '#aaa';
+  }
+
+  data.forEach(miner=>{
+    const slot = document.getElementById('slot'+miner.slot);
+    if(!slot) return;
+
+    slot.textContent =
+      '🎮 '+miner.miner_type+
+      ' | '+Number(miner.power).toLocaleString('it-IT')+
+      ' GH/s';
+
+    slot.style.color = '#ffffff';
+  });
+ }
 async function buyDemoMiner(minerName){
   try{
     const {data:{session}} =
