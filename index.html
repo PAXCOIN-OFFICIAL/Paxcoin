@@ -273,6 +273,9 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   <p class="room-note">
     🐼 La tua Mining Room è pronta per ospitare i miner!
   </p>
+ <button id="activateAllMinersBtn" class="main-btn">
+  ⚡ ATTIVA TUTTI I MINER
+</button>
 </section>
 
 </main>
@@ -495,6 +498,47 @@ async function performAction(action){
   setButtons(false);
  }
 }
+ async function activateAllMiners(){
+ const button = document.getElementById('activateAllMinersBtn');
+
+ if(!paxSupabase){
+  gameMessage('Accedi prima al tuo account.');
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = '⚡ ATTIVAZIONE...';
+
+ try{
+  const {data:{session},error:sessionError} =
+   await paxSupabase.auth.getSession();
+
+  if(sessionError || !session){
+   gameMessage('Devi accedere prima.');
+   return;
+  }
+
+  const {data,error} =
+   await paxSupabase.rpc('pax_activate_all_miners');
+
+  if(error){
+   gameMessage('Errore: ' + error.message);
+   return;
+  }
+
+  if(data === 0){
+   gameMessage('Non ci sono miner disponibili da attivare.');
+  }else{
+   gameMessage(data + ' miner attivati per 24 ore!');
+  }
+
+ }catch(error){
+  gameMessage('Errore: ' + error.message);
+ }finally{
+  button.disabled = false;
+  button.textContent = '⚡ ATTIVA TUTTI I MINER';
+ }
+}
 
 function shopInfo(){
  alert('Lo shop è in modalità dimostrativa. Gli acquisti non sono attivi.');
@@ -536,7 +580,8 @@ async function initializePaxcoin(){
   authMessage('Errore inizializzazione: ' + error.message);
  }
 }
-
+document.getElementById('activateAllMinersBtn')
+ .addEventListener('click', activateAllMiners);
 initializePaxcoin();
 </script>
 </body>
