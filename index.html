@@ -633,6 +633,7 @@ async function buyDemoMiner(minerName){
       alert('Acquisto non riuscito: ' + error.message);
       return;
     }
+   await loadMiners();
 
     alert(
       'GPU aggiunta alla Mining Room! Slot: ' +
@@ -686,6 +687,7 @@ async function initializePaxcoin(){
 document.getElementById('activateAllMinersBtn')
  .addEventListener('click', activateAllMiners);
 initializePaxcoin();
+loadMiners();
 </script>
 </body>
 </html>
