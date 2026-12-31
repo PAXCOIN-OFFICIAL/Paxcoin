@@ -577,7 +577,7 @@ async function performAction(action){
   button.disabled = false;
   button.textContent = '⚡ ATTIVA TUTTI I MINER';
  }
-}
+ }
  async function loadMiners(){
   const {data:{session}} =
     await paxSupabase.auth.getSession();
