@@ -330,6 +330,7 @@ const SUPABASE_KEY = "sb_publishable_MFdpx3bS9sacXcbDnFCrYA_ZntvobBq";
 
 let paxSupabase = null;
 let power = 0;
+ let minerPower = 0;
 let level = 1;
 let paxBalance = 0;
 let actionBusy = false;
@@ -601,7 +602,12 @@ async function performAction(action){
     slot.textContent = 'Slot '+i+' - Vuoto';
     slot.style.color = '#aaa';
   }
-
+if(
+ miner.active_until &&
+ new Date(miner.active_until) > new Date()
+){
+ minerPower += Number(miner.power) || 0;
+}
   data.forEach(miner=>{
     const slot = document.getElementById('slot'+miner.slot);
     if(!slot) return;
