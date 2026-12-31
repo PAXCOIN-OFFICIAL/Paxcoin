@@ -608,6 +608,7 @@ if(
 ){
  minerPower += Number(miner.power) || 0;
 }
+  minerPower = 0;
   data.forEach(miner=>{
     const slot = document.getElementById('slot'+miner.slot);
     if(!slot) return;
