@@ -128,7 +128,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
    <p class="muted">GPU Premium</p>
    <div class="price">Potenza: 10.000 GH/s</div>
    <div class="price">Prezzo: da definire</div>
-   <button onclick="shopInfo()">Dettagli</button>
+   <button onclick="buyDemoMiner('NVIDIA RTX 4090')">Acquista</button>
   </div>
 
   <div class="miner">
@@ -136,7 +136,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
    <p class="muted">GPU Avanzata</p>
    <div class="price">Potenza: 7.000 GH/s</div>
    <div class="price">Prezzo: da definire</div>
-   <button onclick="shopInfo()">Dettagli</button>
+   <button onclick="buyDemoMiner('NVIDIA RTX 4080')">Acquista</button>
   </div>
 
   <div class="miner">
@@ -144,7 +144,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
    <p class="muted">GPU Intermedia</p>
    <div class="price">Potenza: 5.000 GH/s</div>
    <div class="price">Prezzo: da definire</div>
-   <button onclick="shopInfo()">Dettagli</button>
+   <button onclick="buyDemoMiner('NVIDIA RTX 4070')">Acquista</button>
   </div>
 
   <div class="miner">
@@ -152,7 +152,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
    <p class="muted">GPU Base</p>
    <div class="price">Potenza: 2.500 GH/s</div>
    <div class="price">Prezzo: da definire</div>
-   <button onclick="shopInfo()">Dettagli</button>
+   <button onclick="buyDemoMiner('NVIDIA RTX 4060')">Acquista</button>
   </div>
 
   <div class="miner">
@@ -160,7 +160,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
    <p class="muted">GPU Premium</p>
    <div class="price">Potenza: 9.000 GH/s</div>
    <div class="price">Prezzo: da definire</div>
-   <button onclick="shopInfo()">Dettagli</button>
+   <button onclick="buyDemoMiner('AMD Radeon RX 7900 XTX')">Acquista</button>
   </div>
 
   <div class="miner">
@@ -168,7 +168,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
    <p class="muted">GPU Avanzata</p>
    <div class="price">Potenza: 6.000 GH/s</div>
    <div class="price">Prezzo: da definire</div>
-   <button onclick="shopInfo()">Dettagli</button>
+   <button onclick="buyDemoMiner('AMD Radeon RX 7800 XT')">Acquista</button>
   </div>
 
  </div>
@@ -578,7 +578,35 @@ async function performAction(action){
   button.textContent = '⚡ ATTIVA TUTTI I MINER';
  }
 }
+async function buyDemoMiner(minerName){
+  try{
+    const {data:{session}} =
+      await paxSupabase.auth.getSession();
 
+    if(!session){
+      alert('Devi accedere prima.');
+      return;
+    }
+
+    const {data,error} = await paxSupabase.rpc(
+      'pax_buy_demo_miner',
+      {p_miner_type: minerName}
+    );
+
+    if(error){
+      alert('Acquisto non riuscito: ' + error.message);
+      return;
+    }
+
+    alert(
+      'GPU aggiunta alla Mining Room! Slot: ' +
+      data.slot
+    );
+
+  }catch(error){
+    alert('Errore: ' + error.message);
+  }
+}
 function shopInfo(){
  alert('Lo shop è in modalità dimostrativa. Gli acquisti non sono attivi.');
 }
