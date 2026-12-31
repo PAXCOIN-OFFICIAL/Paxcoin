@@ -350,7 +350,7 @@ function formatPower(value){
 function render(){
  el('balance').textContent =
   paxBalance.toLocaleString('it-IT') + ' PAX';
- el('power').textContent = formatPower(power);
+ el('power').textContent = formatPower(power + minerPower);
  el('level').textContent = level;
 }
 
