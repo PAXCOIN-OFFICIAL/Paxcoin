@@ -701,6 +701,7 @@ document.getElementById('activateAllMinersBtn')
  .addEventListener('click', activateAllMiners);
 initializePaxcoin();
 loadMiners();
+ setInterval(loadMiners, 60000);
 </script>
 </body>
 </html>
