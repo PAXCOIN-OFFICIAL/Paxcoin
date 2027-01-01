@@ -1128,13 +1128,14 @@ const activateButton = document.getElementById('activateAllMinersBtn');
 if(activateButton){
  activateButton.addEventListener('click', activateAllMiners);
 }
+initializePaxcoin().then(()=>{
+  if(!paxSupabase) return;
 
-initializePaxcoin();
-loadMiners();
- setInterval(loadMiners, 60000);
- setInterval(updateRoomTimer, 1000);
- setInterval(updateCoinTimer, 1000);
- setInterval(processMining,600000);
-</script>
-</body>
-</html>
+  loadMiners();
+  loadCryptoWallet();
+
+  setInterval(loadMiners, 60000);
+  setInterval(updateRoomTimer, 1000);
+  setInterval(updateCoinTimer, 1000);
+  setInterval(processMining, 600000);
+});
