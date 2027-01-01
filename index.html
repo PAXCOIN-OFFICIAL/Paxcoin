@@ -766,8 +766,13 @@ async function initializePaxcoin(){
   authMessage('Errore inizializzazione: ' + error.message);
  }
 }
-document.getElementById('activateAllMinersBtn')
- .addEventListener('click', activateAllMiners);
+
+const activateButton = document.getElementById('activateAllMinersBtn');
+
+if(activateButton){
+ activateButton.addEventListener('click', activateAllMiners);
+}
+
 initializePaxcoin();
 loadMiners();
  setInterval(loadMiners, 60000);
