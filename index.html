@@ -215,6 +215,14 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   <div class="stat" style="margin:15px 0;">
   Miner totali degli utenti
   <strong id="adminTotalMiners">0</strong>
+   <div class="stat" style="margin:15px 0;">
+  Miner attivi adesso
+  <strong id="adminActiveMiners">0</strong>
+</div>
+
+<button onclick="loadAdminActiveMiners()">
+  🔄 AGGIORNA MINER ATTIVI
+</button>
 </div>
 
 <button onclick="loadAdminTotalMiners()">
@@ -964,9 +972,25 @@ function updateCoinTimer(){
   await loadAdminTotalPower();
   await loadAdminTotalUsers();
   await loadAdminTotalMiners();
+  await loadAdminActiveMiners();
 }
  async function loadAdminTotalUsers(){
   async function loadAdminTotalMiners(){
+   async function loadAdminActiveMiners(){
+  const {data,error} = await paxSupabase.rpc(
+    'pax_admin_active_miners'
+  );
+
+  if(error){
+    console.error(error);
+    document.getElementById('adminActiveMiners').textContent =
+      'Errore';
+    return;
+  }
+
+  document.getElementById('adminActiveMiners').textContent =
+    Number(data).toLocaleString('it-IT');
+   }
   const {data,error} = await paxSupabase.rpc(
     'pax_admin_total_miners'
   );
