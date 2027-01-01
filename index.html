@@ -209,6 +209,14 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 <div class="stat" style="margin:15px 0;">
   Potenza totale utenti attivi
   <strong id="adminTotalPower">0 GH/s</strong>
+ <div class="stat" style="margin:15px 0;">
+  Utenti registrati
+  <strong id="adminTotalUsers">0</strong>
+</div>
+
+<button onclick="loadAdminTotalUsers()">
+  🔄 AGGIORNA UTENTI
+</button>
 </div>
 
 <button onclick="loadAdminTotalPower()">
@@ -946,7 +954,23 @@ function updateCoinTimer(){
 
   await loadAdminRate();
   await loadAdminTotalPower();
+  await loadAdminTotalUsers();
 }
+ async function loadAdminTotalUsers(){
+  const {data,error} = await paxSupabase.rpc(
+    'pax_admin_total_users'
+  );
+
+  if(error){
+    console.error(error);
+    document.getElementById('adminTotalUsers').textContent =
+      'Errore';
+    return;
+  }
+
+  document.getElementById('adminTotalUsers').textContent =
+    Number(data).toLocaleString('it-IT');
+ }
 async function loadAdminTotalPower(){
   const {data,error} = await paxSupabase.rpc(
     'pax_admin_total_power'
