@@ -609,6 +609,34 @@ async function performAction(action){
   await loadMiners();
   alert('Miner spostato nello slot ' + newSlot + '!');
  }
+ function updateRoomTimer(){
+  const timer = document.getElementById('roomTimer');
+
+  if(!timer) return;
+
+  if(!roomEndTime || roomEndTime <= Date.now()){
+    timer.textContent = '⏱️ MINING FERMO';
+
+    if(roomEndTime){
+      roomEndTime = null;
+      minerPower = 0;
+      render();
+    }
+
+    return;
+  }
+
+  const remaining = Math.floor(
+    (roomEndTime - Date.now()) / 1000
+  );
+
+  const h = String(Math.floor(remaining / 3600)).padStart(2,'0');
+  const m = String(Math.floor((remaining % 3600) / 60)).padStart(2,'0');
+  const s = String(remaining % 60).padStart(2,'0');
+
+  timer.textContent =
+    '⏱️ TEMPO MINING: ' + h + ':' + m + ':' + s;
+ }
  async function loadMiners(){
   const {data:{session}} =
     await paxSupabase.auth.getSession();
