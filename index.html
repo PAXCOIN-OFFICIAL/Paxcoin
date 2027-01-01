@@ -595,6 +595,8 @@ async function performAction(action){
     return;
   }
 
+  minerPower = 0;
+
   for(let i=1;i<=10;i++){
     const slot = document.getElementById('slot'+i);
     if(!slot) continue;
@@ -602,15 +604,10 @@ async function performAction(action){
     slot.textContent = 'Slot '+i+' - Vuoto';
     slot.style.color = '#aaa';
   }
-if(
- miner.active_until &&
- new Date(miner.active_until) > new Date()
-){
- minerPower += Number(miner.power) || 0;
-}
-  minerPower = 0;
+
   data.forEach(miner=>{
     const slot = document.getElementById('slot'+miner.slot);
+
     if(!slot) return;
 
     slot.textContent =
@@ -619,8 +616,17 @@ if(
       ' GH/s';
 
     slot.style.color = '#ffffff';
+
+    if(
+      miner.active_until &&
+      new Date(miner.active_until) > new Date()
+    ){
+      minerPower += Number(miner.power) || 0;
+    }
   });
- }
+
+  render();
+}
 async function buyDemoMiner(minerName){
   try{
     const {data:{session}} =
