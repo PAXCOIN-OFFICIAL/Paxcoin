@@ -205,20 +205,33 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 </section>
 <section class="panel" id="adminPanel" style="display:none;">
   <h2>👑 PAXCOIN ADMIN</h2>
-  <p>Gestione dei tassi di mining.</p>
+<p>Gestione dei tassi di mining.</p>
+
 <div class="stat" style="margin:15px 0;">
   Potenza totale utenti attivi
   <strong id="adminTotalPower">0 GH/s</strong>
- <div class="stat" style="margin:15px 0;">
+</div>
+<button onclick="loadAdminTotalPower()">🔄 AGGIORNA POTENZA TOTALE</button>
+
+<div class="stat" style="margin:15px 0;">
   Utenti registrati
   <strong id="adminTotalUsers">0</strong>
-  <div class="stat" style="margin:15px 0;">
+</div>
+<button onclick="loadAdminTotalUsers()">🔄 AGGIORNA UTENTI</button>
+
+<div class="stat" style="margin:15px 0;">
   Miner totali degli utenti
   <strong id="adminTotalMiners">0</strong>
-   <div class="stat" style="margin:15px 0;">
+</div>
+<button onclick="loadAdminTotalMiners()">🔄 AGGIORNA MINER</button>
+
+<div class="stat" style="margin:15px 0;">
   Miner attivi adesso
   <strong id="adminActiveMiners">0</strong>
-    <div class="stat" style="margin:15px 0;">
+</div>
+<button onclick="loadAdminActiveMiners()">🔄 AGGIORNA MINER ATTIVI</button>
+
+<div class="stat" style="margin:15px 0;">
   <h3>👛 Totale wallet utenti</h3>
   <p>BTC: <strong id="adminWalletBTC">0</strong></p>
   <p>ETH: <strong id="adminWalletETH">0</strong></p>
@@ -227,39 +240,17 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   <p>USDT: <strong id="adminWalletUSDT">0</strong></p>
   <p>LTC: <strong id="adminWalletLTC">0</strong></p>
 </div>
+<button onclick="loadAdminWalletTotals()">🔄 AGGIORNA WALLET TOTALI</button>
 
-<button onclick="loadAdminWalletTotals()">
-  🔄 AGGIORNA WALLET TOTALI
-</button>
-</div>
-
-<button onclick="loadAdminActiveMiners()">
-  🔄 AGGIORNA MINER ATTIVI
-</button>
-</div>
-
-<button onclick="loadAdminTotalMiners()">
-  🔄 AGGIORNA MINER
-</button>
-</div>
-
-<button onclick="loadAdminTotalUsers()">
-  🔄 AGGIORNA UTENTI
-</button>
-
-
-<button onclick="loadAdminTotalPower()">
-  🔄 AGGIORNA POTENZA TOTALE
-</button>
-  <label>Criptovaluta</label>
-  <select id="adminCoin">
-    <option value="BTC">Bitcoin (BTC)</option>
-    <option value="ETH">Ethereum (ETH)</option>
-    <option value="DOGE">Dogecoin (DOGE)</option>
-    <option value="TRX">TRON (TRX)</option>
-    <option value="USDT">Tether (USDT)</option>
-    <option value="LTC">Litecoin (LTC)</option>
-  </select>
+<label>Criptovaluta</label>
+<select id="adminCoin">
+  <option value="BTC">Bitcoin (BTC)</option>
+  <option value="ETH">Ethereum (ETH)</option>
+  <option value="DOGE">Dogecoin (DOGE)</option>
+  <option value="TRX">TRON (TRX)</option>
+  <option value="USDT">Tether (USDT)</option>
+  <option value="LTC">Litecoin (LTC)</option>
+</select>
 
 <label>Tasso di ricompensa ogni 10 minuti per GH/s</label>
   <input id="adminRate" type="number" min="0" step="any" value="0">
