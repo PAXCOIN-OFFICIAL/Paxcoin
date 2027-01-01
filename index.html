@@ -654,6 +654,16 @@ async function performAction(action){
   }
 
   minerPower = 0;
+  const activeMiner = data.find(miner =>
+  miner.active_until &&
+  new Date(miner.active_until).getTime() > Date.now()
+);
+
+roomEndTime = activeMiner
+  ? new Date(activeMiner.active_until).getTime()
+  : null;
+
+updateRoomTimer();
 
   for(let i=1;i<=10;i++){
     const slot = document.getElementById('slot'+i);
@@ -761,6 +771,7 @@ document.getElementById('activateAllMinersBtn')
 initializePaxcoin();
 loadMiners();
  setInterval(loadMiners, 60000);
+ setInterval(updateRoomTimer, 1000);
 </script>
 </body>
 </html>
