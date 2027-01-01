@@ -217,12 +217,17 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     <option value="LTC">Litecoin (LTC)</option>
   </select>
 
-  <label>Tasso di accumulo</label>
+<label>Tasso di ricompensa ogni 10 minuti per GH/s</label>
   <input id="adminRate" type="number" min="0" step="any" value="0">
 
-  <label>Difficoltà</label>
+  <label>Difficoltà (più alta = meno ricompensa)</label>
   <input id="adminDifficulty" type="number" min="0.01" step="any" value="1">
-
+<p class="muted">
+  Il tasso stabilisce quanto accumulano i miner.
+  La difficoltà riduce la ricompensa: più è alta,
+  meno criptovaluta viene accumulata.
+  Le modifiche valgono per la criptovaluta selezionata.
+</p>
   <button onclick="saveAdminRate()">SALVA TASSI</button>
 
   <p id="adminMessage" class="muted"></p>
