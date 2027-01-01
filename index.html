@@ -544,49 +544,48 @@ async function performAction(action){
  }
 }
  async function activateAllMiners(){
- const button = document.getElementById('activateAllMinersBtn');
+  const button = document.getElementById('activateAllMinersBtn');
 
- if(!paxSupabase){
-  gameMessage('Accedi prima al tuo account.');
-  return;
- }
-
- button.disabled = true;
- button.textContent = '⚡ ATTIVAZIONE...';
-
- try{
-  const {data:{session},error:sessionError} =
-   await paxSupabase.auth.getSession();
-
-  if(sessionError || !session){
-   gameMessage('Devi accedere prima.');
-   return;
+  if(!paxSupabase){
+    gameMessage('Accedi prima al tuo account.');
+    return;
   }
 
-  const {data,error} =
-   await paxSupabase.rpc('pax_activate_all_miners');
+  button.disabled = true;
+  button.textContent = '⚡ ATTIVAZIONE...';
 
-  if(error){
-   gameMessage('Errore: ' + error.message);
-   return;
+  try{
+    const {data:{session},error:sessionError} =
+      await paxSupabase.auth.getSession();
+
+    if(sessionError || !session){
+      gameMessage('Devi accedere prima.');
+      return;
+    }
+
+    const {data,error} =
+      await paxSupabase.rpc('pax_activate_all_miners');
+
+    if(error){
+      gameMessage('Errore: ' + error.message);
+      return;
+    }
+
+    await loadMiners();
+
+    if(data === 0){
+      gameMessage('Non ci sono miner disponibili.');
+    }else{
+      gameMessage(data + ' miner attivati per 24 ore!');
+    }
+
+  }catch(error){
+    gameMessage('Errore: ' + error.message);
+  }finally{
+    button.disabled = false;
+    button.textContent = '⚡ ATTIVA TUTTI I MINER';
   }
-
-  if(data === 0){
-   gameMessage('Non ci sono miner disponibili da attivare.');
-  }else{
-   gameMessage(data + ' miner attivati per 24 ore!');
-  }
-
- }catch(error){
-  gameMessage('Errore: ' + error.message);
- }finally{
-  button.disabled = false;
-  <div id="roomTimer" style="text-align:center;padding:15px;margin-top:15px;background:#242e58;border-radius:12px;color:#ffd36a;font-size:22px;font-weight:bold;">
-  ⏱️ TEMPO MINING: 24:00:00
-</div>
-  button.textContent = '⚡ ATTIVA TUTTI I MINER';
- }
- }
+}
  async function moveMiner(minerId){
   const newSlot = Number(
     prompt('In quale slot vuoi spostare il miner? (1-10)')
