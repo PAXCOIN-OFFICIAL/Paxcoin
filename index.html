@@ -946,7 +946,21 @@ function updateCoinTimer(){
 
   await loadAdminRate();
 }
+async function loadAdminTotalPower(){
+  const {data,error} = await paxSupabase.rpc(
+    'pax_admin_total_power'
+  );
 
+  if(error){
+    console.error(error);
+    document.getElementById('adminTotalPower').textContent =
+      'Errore caricamento';
+    return;
+  }
+
+  document.getElementById('adminTotalPower').textContent =
+    Number(data).toLocaleString('it-IT') + ' GH/s';
+}
 async function loadAdminRate(){
   const coin = document.getElementById('adminCoin').value;
 
