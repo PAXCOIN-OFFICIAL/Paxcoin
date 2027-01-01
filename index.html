@@ -443,6 +443,10 @@ async function loginUser(){
  }
 
  authMessage('Accesso in corso...');
+ if(!paxSupabase){
+  authMessage('Supabase non inizializzato. Ricarica la pagina.');
+  return;
+ }
 
  try{
   const {error} = await paxSupabase.auth.signInWithPassword({
