@@ -206,7 +206,14 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 <section class="panel" id="adminPanel" style="display:none;">
   <h2>👑 PAXCOIN ADMIN</h2>
   <p>Gestione dei tassi di mining.</p>
+<div class="stat" style="margin:15px 0;">
+  Potenza totale utenti attivi
+  <strong id="adminTotalPower">0 GH/s</strong>
+</div>
 
+<button onclick="loadAdminTotalPower()">
+  🔄 AGGIORNA POTENZA TOTALE
+</button>
   <label>Criptovaluta</label>
   <select id="adminCoin">
     <option value="BTC">Bitcoin (BTC)</option>
