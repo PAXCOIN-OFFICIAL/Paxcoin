@@ -185,6 +185,14 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
 <section class="panel">
  <h2>👛 Wallet</h2>
+ <div id="cryptoWallet">
+  <p>₿ Bitcoin (BTC): <strong id="walletBTC">0</strong></p>
+  <p>Ξ Ethereum (ETH): <strong id="walletETH">0</strong></p>
+  <p>Ð Dogecoin (DOGE): <strong id="walletDOGE">0</strong></p>
+  <p>🔺 TRON (TRX): <strong id="walletTRX">0</strong></p>
+  <p>₮ Tether (USDT): <strong id="walletUSDT">0</strong></p>
+  <p>Ł Litecoin (LTC): <strong id="walletLTC">0</strong></p>
+ </div>
  <div class="wallet">
   <div class="coin"><span class="symbol">₿</span><strong>BTC</strong></div>
   <div class="coin"><span class="symbol">Ξ</span><strong>ETH</strong></div>
@@ -761,7 +769,34 @@ function shopInfo(){
  alert('Lo shop è in modalità dimostrativa. Gli acquisti non sono attivi.');
 }
 let miningCoinChangedAt = null;
+async function loadCryptoWallet(){
+  const {data:{session}} =
+    await paxSupabase.auth.getSession();
 
+  if(!session) return;
+
+  const {data,error} = await paxSupabase
+    .from('pax_crypto_wallet')
+    .select('coin,balance')
+    .eq('user_id',session.user.id);
+
+  if(error){
+    console.error('Errore Wallet:',error);
+    return;
+  }
+
+  const coins = ['BTC','ETH','DOGE','TRX','USDT','LTC'];
+
+  coins.forEach(coin=>{
+    const item = data.find(row=>row.coin === coin);
+    const element = document.getElementById('wallet'+coin);
+
+    if(element){
+      element.textContent = Number(item?.balance || 0)
+        .toLocaleString('it-IT',{maximumFractionDigits:8});
+    }
+  });
+}
 async function loadMiningCoin(){
   const {data:{session}} =
     await paxSupabase.auth.getSession();
