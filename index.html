@@ -218,6 +218,19 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
    <div class="stat" style="margin:15px 0;">
   Miner attivi adesso
   <strong id="adminActiveMiners">0</strong>
+    <div class="stat" style="margin:15px 0;">
+  <h3>👛 Totale wallet utenti</h3>
+  <p>BTC: <strong id="adminWalletBTC">0</strong></p>
+  <p>ETH: <strong id="adminWalletETH">0</strong></p>
+  <p>DOGE: <strong id="adminWalletDOGE">0</strong></p>
+  <p>TRX: <strong id="adminWalletTRX">0</strong></p>
+  <p>USDT: <strong id="adminWalletUSDT">0</strong></p>
+  <p>LTC: <strong id="adminWalletLTC">0</strong></p>
+</div>
+
+<button onclick="loadAdminWalletTotals()">
+  🔄 AGGIORNA WALLET TOTALI
+</button>
 </div>
 
 <button onclick="loadAdminActiveMiners()">
@@ -973,10 +986,33 @@ function updateCoinTimer(){
   await loadAdminTotalUsers();
   await loadAdminTotalMiners();
   await loadAdminActiveMiners();
+  await loadAdminWalletTotals();
 }
  async function loadAdminTotalUsers(){
   async function loadAdminTotalMiners(){
    async function loadAdminActiveMiners(){
+    async function loadAdminWalletTotals(){
+  const {data,error} = await paxSupabase.rpc(
+    'pax_admin_wallet_totals'
+  );
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  const coins = ['BTC','ETH','DOGE','TRX','USDT','LTC'];
+
+  coins.forEach(coin=>{
+    const item = data.find(row=>row.coin === coin);
+    const element = document.getElementById('adminWallet'+coin);
+
+    if(element){
+      element.textContent = Number(item?.total_balance || 0)
+        .toLocaleString('it-IT',{maximumFractionDigits:8});
+    }
+  });
+    }
   const {data,error} = await paxSupabase.rpc(
     'pax_admin_active_miners'
   );
