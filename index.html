@@ -980,72 +980,55 @@ function updateCoinTimer(){
   await loadAdminWalletTotals();
 }
  async function loadAdminTotalUsers(){
-  async function loadAdminTotalMiners(){
-   async function loadAdminActiveMiners(){
-    async function loadAdminWalletTotals(){
-  const {data,error} = await paxSupabase.rpc(
-    'pax_admin_wallet_totals'
-  );
+  const {data,error} = await paxSupabase.rpc('pax_admin_total_users');
+  if(error){
+    console.error(error);
+    el('adminTotalUsers').textContent = 'Errore';
+    return;
+  }
+  el('adminTotalUsers').textContent =
+    Number(data).toLocaleString('it-IT');
+}
 
+async function loadAdminTotalMiners(){
+  const {data,error} = await paxSupabase.rpc('pax_admin_total_miners');
+  if(error){
+    console.error(error);
+    el('adminTotalMiners').textContent = 'Errore';
+    return;
+  }
+  el('adminTotalMiners').textContent =
+    Number(data).toLocaleString('it-IT');
+}
+
+async function loadAdminActiveMiners(){
+  const {data,error} = await paxSupabase.rpc('pax_admin_active_miners');
+  if(error){
+    console.error(error);
+    el('adminActiveMiners').textContent = 'Errore';
+    return;
+  }
+  el('adminActiveMiners').textContent =
+    Number(data).toLocaleString('it-IT');
+}
+
+async function loadAdminWalletTotals(){
+  const {data,error} = await paxSupabase.rpc('pax_admin_wallet_totals');
   if(error){
     console.error(error);
     return;
   }
-
   const coins = ['BTC','ETH','DOGE','TRX','USDT','LTC'];
-
   coins.forEach(coin=>{
     const item = data.find(row=>row.coin === coin);
-    const element = document.getElementById('adminWallet'+coin);
-
+    const element = el('adminWallet'+coin);
     if(element){
-      element.textContent = Number(item?.total_balance || 0)
-        .toLocaleString('it-IT',{maximumFractionDigits:8});
+      element.textContent =
+        Number(item?.total_balance || 0)
+          .toLocaleString('it-IT',{maximumFractionDigits:8});
     }
   });
-    }
-  const {data,error} = await paxSupabase.rpc(
-    'pax_admin_active_miners'
-  );
-
-  if(error){
-    console.error(error);
-    document.getElementById('adminActiveMiners').textContent =
-      'Errore';
-    return;
-  }
-
-  document.getElementById('adminActiveMiners').textContent =
-    Number(data).toLocaleString('it-IT');
-   }
-  const {data,error} = await paxSupabase.rpc(
-    'pax_admin_total_miners'
-  );
-
-  if(error){
-    console.error(error);
-    document.getElementById('adminTotalMiners').textContent =
-      'Errore';
-    return;
-  }
-
-  document.getElementById('adminTotalMiners').textContent =
-    Number(data).toLocaleString('it-IT');
-  }
-  const {data,error} = await paxSupabase.rpc(
-    'pax_admin_total_users'
-  );
-
-  if(error){
-    console.error(error);
-    document.getElementById('adminTotalUsers').textContent =
-      'Errore';
-    return;
-  }
-
-  document.getElementById('adminTotalUsers').textContent =
-    Number(data).toLocaleString('it-IT');
- }
+}
 async function loadAdminTotalPower(){
   const {data,error} = await paxSupabase.rpc(
     'pax_admin_total_power'
