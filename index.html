@@ -576,6 +576,9 @@ async function performAction(action){
   gameMessage('Errore: ' + error.message);
  }finally{
   button.disabled = false;
+  <div id="roomTimer" style="text-align:center;padding:15px;margin-top:15px;background:#242e58;border-radius:12px;color:#ffd36a;font-size:22px;font-weight:bold;">
+  ⏱️ TEMPO MINING: 24:00:00
+</div>
   button.textContent = '⚡ ATTIVA TUTTI I MINER';
  }
  }
