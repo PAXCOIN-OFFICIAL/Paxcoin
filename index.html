@@ -579,6 +579,32 @@ async function performAction(action){
   button.textContent = '⚡ ATTIVA TUTTI I MINER';
  }
  }
+ async function moveMiner(minerId){
+  const newSlot = Number(
+    prompt('In quale slot vuoi spostare il miner? (1-10)')
+  );
+
+  if(!Number.isInteger(newSlot) || newSlot < 1 || newSlot > 10){
+    alert('Inserisci uno slot da 1 a 10.');
+    return;
+  }
+
+  const {data,error} = await paxSupabase.rpc(
+    'pax_move_miner',
+    {
+      p_miner_id: minerId,
+      p_slot: newSlot
+    }
+  );
+
+  if(error){
+    alert('Spostamento non riuscito: ' + error.message);
+    return;
+  }
+
+  await loadMiners();
+  alert('Miner spostato nello slot ' + newSlot + '!');
+ }
  async function loadMiners(){
   const {data:{session}} =
     await paxSupabase.auth.getSession();
