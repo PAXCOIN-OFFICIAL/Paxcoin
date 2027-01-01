@@ -203,7 +203,30 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
  </div>
  <p class="muted">Prelievi previsti inizialmente in BTC ed ETH. Non sono ancora disponibili.</p>
 </section>
+<section class="panel" id="adminPanel" style="display:none;">
+  <h2>👑 PAXCOIN ADMIN</h2>
+  <p>Gestione dei tassi di mining.</p>
 
+  <label>Criptovaluta</label>
+  <select id="adminCoin">
+    <option value="BTC">Bitcoin (BTC)</option>
+    <option value="ETH">Ethereum (ETH)</option>
+    <option value="DOGE">Dogecoin (DOGE)</option>
+    <option value="TRX">TRON (TRX)</option>
+    <option value="USDT">Tether (USDT)</option>
+    <option value="LTC">Litecoin (LTC)</option>
+  </select>
+
+  <label>Tasso di accumulo</label>
+  <input id="adminRate" type="number" min="0" step="any" value="0">
+
+  <label>Difficoltà</label>
+  <input id="adminDifficulty" type="number" min="0.01" step="any" value="1">
+
+  <button onclick="saveAdminRate()">SALVA TASSI</button>
+
+  <p id="adminMessage" class="muted"></p>
+</section>
 <section class="panel">
  <h2>👤 Account PAXCOIN</h2>
  <input id="authEmail" type="email" placeholder="La tua email" autocomplete="email">
@@ -901,6 +924,58 @@ function updateCoinTimer(){
   console.log('Accumulo mining:',data);
   await loadCryptoWallet();
 }
+ async function loadAdminPanel(){
+  const {data,error} =
+    await paxSupabase.rpc('pax_is_admin');
+
+  if(error || !data) return;
+
+  document.getElementById('adminPanel').style.display = 'block';
+
+  await loadAdminRate();
+}
+
+async function loadAdminRate(){
+  const coin = document.getElementById('adminCoin').value;
+
+  const {data,error} = await paxSupabase
+    .from('pax_mining_rates')
+    .select('reward_per_gh_10m,difficulty_factor')
+    .eq('coin',coin)
+    .single();
+
+  if(error){
+    document.getElementById('adminMessage').textContent =
+      error.message;
+    return;
+  }
+
+  document.getElementById('adminRate').value =
+    data.reward_per_gh_10m;
+
+  document.getElementById('adminDifficulty').value =
+    data.difficulty_factor;
+}
+
+async function saveAdminRate(){
+  const coin = document.getElementById('adminCoin').value;
+  const rate = Number(document.getElementById('adminRate').value);
+  const difficulty = Number(document.getElementById('adminDifficulty').value);
+
+  const {data,error} = await paxSupabase.rpc(
+    'pax_admin_update_rate',
+    {
+      p_coin: coin,
+      p_rate: rate,
+      p_difficulty: difficulty
+    }
+  );
+
+  document.getElementById('adminMessage').textContent =
+    error ? error.message : 'Tassi aggiornati correttamente!';
+}
+ document.getElementById('adminCoin')
+  .addEventListener('change', loadAdminRate);
 async function initializePaxcoin(){
  render();
 
@@ -923,6 +998,7 @@ async function initializePaxcoin(){
   }
 
   if(data.session){
+      await loadAdminPanel();
    const loaded = await loadProfile();
 
    if(loaded){
