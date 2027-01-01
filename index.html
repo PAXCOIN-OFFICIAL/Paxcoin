@@ -882,6 +882,25 @@ function updateCoinTimer(){
     String(minutes).padStart(2,'0') + ':' +
     String(seconds).padStart(2,'0');
 }
+ async function processMining(){
+  if(!paxSupabase) return;
+
+  const {data:{session}} =
+    await paxSupabase.auth.getSession();
+
+  if(!session) return;
+
+  const {data,error} =
+    await paxSupabase.rpc('pax_process_mining');
+
+  if(error){
+    console.error('Errore accumulo:',error);
+    return;
+  }
+
+  console.log('Accumulo mining:',data);
+  await loadCryptoWallet();
+}
 async function initializePaxcoin(){
  render();
 
@@ -930,6 +949,7 @@ loadMiners();
  setInterval(loadMiners, 60000);
  setInterval(updateRoomTimer, 1000);
  setInterval(updateCoinTimer, 1000);
+ setInterval(processMining,600000);
 </script>
 </body>
 </html>
