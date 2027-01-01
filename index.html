@@ -558,9 +558,13 @@ async function loginUser(){
    return;
   }
 
-  const loaded = await loadProfile();
+    const loaded = await loadProfile();
 
   if(loaded){
+   await loadCryptoWallet();
+   await loadMiners();
+   await loadAdminPanel();
+
    authMessage('Accesso effettuato! Benvenuto su PAXCOIN.');
    gameMessage('Account collegato. Puoi giocare!');
   }
