@@ -636,12 +636,13 @@ async function performAction(action){
 
     if(!slot) return;
 
-    slot.textContent =
-      '🎮 '+miner.miner_type+
-      ' | '+Number(miner.power).toLocaleString('it-IT')+
-      ' GH/s';
+    slot.innerHTML =
+  '🎮 '+miner.miner_type+
+  '<br>'+Number(miner.power).toLocaleString('it-IT')+
+  ' GH/s<br>' +
+  '<button onclick="moveMiner(\''+miner.id+'\')">SPOSTA</button>';
 
-    slot.style.color = '#ffffff';
+slot.style.color = '#ffffff';
 
     if(
       miner.active_until &&
