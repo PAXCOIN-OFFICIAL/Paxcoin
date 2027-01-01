@@ -945,6 +945,7 @@ function updateCoinTimer(){
   document.getElementById('adminPanel').style.display = 'block';
 
   await loadAdminRate();
+  await loadAdminTotalPower();
 }
 async function loadAdminTotalPower(){
   const {data,error} = await paxSupabase.rpc(
