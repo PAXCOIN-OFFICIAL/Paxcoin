@@ -750,9 +750,10 @@ async function performAction(action){
   if(!session) return;
 
   const {data,error} = await paxSupabase
-    .from('pax_miners')
-    .select('*')
-    .order('slot');
+  .from('pax_miners')
+  .select('*')
+  .eq('user_id', session.user.id)
+  .order('slot');
 
   if(error){
     console.error(error);
