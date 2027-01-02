@@ -1143,18 +1143,5 @@ initializePaxcoin().then(()=>{
 });
  </script>
 <script>
-const debugBox = document.createElement('div');
-debugBox.style.cssText =
- 'background:white;color:black;padding:15px;margin:15px;border:3px solid red;border-radius:10px;font-size:16px;';
 
-debugBox.innerHTML =
- '<h3>CONTROLLO PAXCOIN</h3>' +
- '<p>Funzione Accedi: ' + typeof loginUser + '</p>' +
- '<p>Supabase: ' + typeof paxSupabase + '</p>';
-
-document.body.appendChild(debugBox);
-
-window.addEventListener('error', function(e){
- debugBox.innerHTML += '<p style="color:red">ERRORE: ' + e.message + '</p>';
-});
 </script>
