@@ -1079,8 +1079,11 @@ async function saveAdminRate(){
   document.getElementById('adminMessage').textContent =
     error ? error.message : 'Tassi aggiornati correttamente!';
 }
- document.getElementById('adminCoin')
-  .addEventListener('change', loadAdminRate);
+ const adminCoinSelect = document.getElementById('adminCoin');
+
+if(adminCoinSelect){
+  adminCoinSelect.addEventListener('change', loadAdminRate);
+}
 async function initializePaxcoin(){
  render();
 
