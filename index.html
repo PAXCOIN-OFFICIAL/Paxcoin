@@ -1135,6 +1135,7 @@ initializePaxcoin().then(()=>{
 
   loadMiners();
   loadCryptoWallet();
+ processMining();
 
   setInterval(loadMiners, 60000);
   setInterval(updateRoomTimer, 1000);
