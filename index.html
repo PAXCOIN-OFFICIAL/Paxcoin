@@ -1127,7 +1127,10 @@ const activateButton = document.getElementById('activateAllMinersBtn');
 if(activateButton){
  activateButton.addEventListener('click', activateAllMiners);
 }
+console.log('PAXCOIN: avvio inizializzazione');
+
 initializePaxcoin().then(()=>{
+  console.log('PAXCOIN: inizializzazione completata');
   if(!paxSupabase) return;
 
   loadMiners();
